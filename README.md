@@ -35,6 +35,7 @@ does not show it.
 | `snippets/protobuf_demo/` | 2 | The telemetry record as a packed struct, a construct `Struct` and a protobuf message: sizes, a reader that meets a new field, zero against absent (`optional` and `HasField`), and decode speed. `telemetry_pb2.py` is generated from `telemetry.proto` by protoc 7.35.1 and needs `protobuf>=7.35.1` at run time |
 | `snippets/containers.py`, `classes.py`, `dispatch.py` | 3 | Data structures, classes, a message registry and dispatch table (validation in `__post_init__`); `adc_to_temp()` raises outside the table |
 | `snippets/files/` | 3 (continued) | UART log scanner, production-test report (CSV/TOML to CSV/JSON/Markdown; a `nan` or blank value fails, and `limits.toml` has a minimum temperature), Intel HEX tools |
+| `snippets/codegen/` | 3 (continued) | A C header written from one TOML definition of the frametool link: `frame.toml`, `gen_c.py` (enums, packed structs with `_Static_assert`, a CRC-16 table, and `--check` to reject a stale header), `frame_check.c` (builds frames with the generated header) and `codegen_demo.py` (200 random frames from C compared with `frametool.Frame.to_bytes()`) |
 | `snippets/concurrency/` | 4 | `threads_demo.py` (a data race, a bounded queue, the asyncio bridge, a stop flag, a timer), `procs_demo.py` (start methods, pickling, the main guard) and `noguard_demo.py` (the guard left out), and `rt_hints.py` (`sched_setaffinity`, `mlockall` through `ctypes` with its page-fault effect and its refusal without privilege, and `tracemalloc`; Linux, run as root); reserve: `shutdown_signals.py` (what SIGINT, SIGTERM and SIGKILL do to a child that holds a supply on, with and without a SIGTERM handler) and `wake_jitter.py` (wake-up lateness of a SCHED_FIFO thread with and without a busy thread, a shorter switch interval and a second process; Linux, run as root) |
 | `frametool-py/` | 5, 6 | The `frametool` package as pure Python: COBS/CRC framing, a `src` layout built with `uv_build` into a `py3-none-any` wheel, a `frametool` command from `[project.scripts]`, a `serial` extra, a `dev` dependency group and a pytest suite of 26 tests including the Hypothesis property tests (with `@example` cases at the 253 to 255 byte boundary). Book 2 adds a C extension to this package |
 | `snippets/lint/` | 6 | `lint_demo.py`, a deliberately flawed file for comparing ruff, flake8, pylint, black, isort, bandit, vulture, mypy and pyright, and a starting `pyproject.toml` for ruff and mypy |
@@ -52,7 +53,7 @@ does not show it.
 
 - Python 3.12 or later (examples were run on 3.14 and 3.12)
 - [uv](https://docs.astral.sh/uv/)
-- A C compiler (only for `snippets/model/c_facts.c` and `snippets/probe_scripting/`), arm-none-eabi-gcc and OpenOCD (optional, reserve material)
+- A C compiler (gcc for `snippets/codegen/`; also for `snippets/model/c_facts.c` and `snippets/probe_scripting/`), arm-none-eabi-gcc and OpenOCD (optional, reserve material)
 
 Nothing in this repository needs CMake or a C++ compiler. The code that does is in `python-beside-c`.
 
@@ -122,6 +123,10 @@ cd files                                 # these read ./data and write ./out
 uv run python logscan.py data/uart.log
 uv run python testreport.py
 uv run python ihex.py
+cd ..
+
+cd codegen                               # needs gcc; builds in a temporary directory
+uv run python codegen_demo.py
 cd ..
 
 cd extras

@@ -1,0 +1,25 @@
+# The frametool link, defined once. gen_c.py writes the C header from this file and
+# codegen_demo.py checks it against the Python package.
+
+[frame]
+crc = { poly = 0x1021, init = 0xFFFF }                     # CRC-16/CCITT-FALSE
+header = [["type", "u8"], ["seq", "u8"], ["length", "u16"]] # little-endian, no padding
+
+[types]
+PING = 0x01
+PONG = 0x02
+TELEMETRY = 0x10
+SET_RATE = 0x20
+
+[telemetry]                                                # packed, little-endian
+fields = [
+    ["uptime_ms", "u32"],
+    ["temp_cdegc", "i16"],
+    ["supply_mv", "u16"],
+    ["status", "u8"],
+]
+
+[status]
+OVER_TEMP = 0x01
+UNDER_VOLTAGE = 0x02
+SENSOR_FAULT = 0x04
