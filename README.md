@@ -89,7 +89,7 @@ bash venv/uv_script_demo.sh && bash venv/uv_dev_demo.sh   # reserve
 uv run python control_flow.py && uv run python text_strings.py && uv run python bits_format.py && uv run python identity.py && uv run python dictionaries.py
 uv run python exceptions_demo.py && uv run python basic_structures.py && uv run python exception_cost.py
 uv run python keyword_args.py && uv run python kwargs_forwarding.py
-uv run mypy kwargs_unpack_bad.py                     # fails on purpose: mypy rejects the misspelt keyword
+uv run mypy kwargs_unpack_bad.py                     # fails on purpose: mypy rejects the misspelled keyword
 uv run python construct_demo.py && uv run python testing/buggy_cobs_demo.py && uv run python stream_parser.py
 uv run python protobuf_demo/protobuf_compare.py
 uv run python containers.py && uv run python classes.py && uv run python dispatch.py
@@ -141,4 +141,4 @@ uv run fetch_status.py                   # PEP 723: uv reads the dependencies fr
 - `frametool-py/uv.lock` and `snippets/uv.lock` pin the exact versions the examples were run with
   (Python 3.14, among others).
 - Code quality gates used for the book: `ruff check`, `ruff format --check` and `mypy --strict`.
-- Licence: MIT. See `LICENSE`.
+- License: MIT. See `LICENSE`.

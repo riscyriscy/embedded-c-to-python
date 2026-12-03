@@ -1,4 +1,4 @@
-"""zip() on firmware data: pairing, strict lengths, unzipping, neighbours and lost items.
+"""zip() on firmware data: pairing, strict lengths, unzipping, neighbors and lost items.
 
 Run:   python zip_usage.py
 """
@@ -37,7 +37,7 @@ times, counts = zip(*samples)
 print(times, counts)
 print(list(zip(*[(1, 2, 3), (4, 5, 6)])))  # transpose a 2 x 3 table
 
-# ---- 6. Neighbours: differences, steps and sorted checks ----
+# ---- 6. Neighbors: differences, steps and sorted checks ----
 adc = [100, 104, 103, 110, 110]
 print([b - a for a, b in zip(adc, adc[1:])])  # noqa: RUF007  (the older form)
 print([b - a for a, b in pairwise(adc)])

@@ -85,7 +85,7 @@ print(f"below v2.0: {[str(v) for v in fleet if v < FirmwareVersion(2, 0)]}")
 print(f"repr for debugging: {fleet[0]!r}")
 
 
-# ---- Enum with data and behaviour: supply rails and their tolerances ----
+# ---- Enum with data and behavior: supply rails and their tolerances ----
 class Rail(enum.Enum):
     V3V3 = (3.3, 0.05)
     V1V8 = (1.8, 0.03)

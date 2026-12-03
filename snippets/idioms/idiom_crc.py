@@ -30,7 +30,7 @@ TABLE = _make_table()
 
 
 def crc16_table(data: bytes, crc: int = 0xFFFF) -> int:
-    """The embedded favourite: one table lookup per byte."""
+    """The embedded favorite: one table lookup per byte."""
     for byte in data:
         crc = ((crc << 8) & 0xFFFF) ^ TABLE[(crc >> 8) ^ byte]
     return crc

@@ -1,4 +1,4 @@
-"""Analyse a UART log and a captured telemetry stream with pandas.
+"""Analyze a UART log and a captured telemetry stream with pandas.
 
 The capture comes from the simulated device of frametool: 10 Hz, every 7th frame corrupted, and a
 1.2 s outage that the script cuts out of the byte stream. Run: python3 capture_pandas.py

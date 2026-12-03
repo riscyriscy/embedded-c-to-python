@@ -1,4 +1,4 @@
-"""A misspelt marker. Run: pytest -q demo_typo.py"""
+"""A misspelled marker. Run: pytest -q demo_typo.py"""
 
 import pytest
 

@@ -1,4 +1,4 @@
-"""python-can behaviours that matter on a real bus, checked on the virtual interface.
+"""python-can behaviors that matter on a real bus, checked on the virtual interface.
 
 The virtual bus has no bit timing, error frames or bus-off state, so this script checks
 only what it can: `bus.state`, `bus.shutdown()` and the bit timing calculator. A SocketCAN

@@ -18,9 +18,9 @@ dependencies = [
     "smbus2>=0.5; sys_platform == 'linux'",    # Phase 7: I2C through /dev/i2c-N
     "spidev>=3.6; sys_platform == 'linux'",    # Phase 7: SPI through /dev/spidevN.M
     "gpiod>=2.2; sys_platform == 'linux'",     # Phase 7: GPIO through libgpiod 2.x (peripherals.py imports it only on a board)
-    "pyelftools>=0.32",          # reserve material: read symbols and DWARF from an ELF file
-    "pyocd>=0.45",               # reserve material: debug probe access
-    "pylink-square>=1.7",        # reserve material: SEGGER J-Link RTT exceptions and enums
+    "pyelftools>=0.32",          # Phase 7: read symbols and DWARF from an ELF file
+    "pyocd>=0.45",               # Phase 7: debug probe access
+    "pylink-square>=1.7",        # Phase 7: SEGGER J-Link RTT exceptions and enums
 ]
 
 [dependency-groups]

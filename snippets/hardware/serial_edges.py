@@ -1,4 +1,4 @@
-"""pyserial behaviours that a loop-back test misses, checked on a pseudo-terminal (Linux, macOS).
+"""pyserial behaviors that a loop-back test misses, checked on a pseudo-terminal (Linux, macOS).
 
 Each check asserts what it prints, so the script exits with an error if a pyserial release
 changes one of them. Nothing here ran on a real UART, an RS-485 adapter or Windows.

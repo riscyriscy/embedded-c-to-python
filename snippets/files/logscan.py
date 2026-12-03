@@ -1,4 +1,4 @@
-"""Scan a UART log: parse, filter, summarise, write results.
+"""Scan a UART log: parse, filter, summarize, write results.
 
 Run: python3 logscan.py data/uart.log
 """
