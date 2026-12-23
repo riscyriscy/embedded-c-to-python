@@ -141,7 +141,7 @@ def main() -> None:
     ticks = iter(range(1, 100))
     jlink = StandInJLink(
         [
-            b"I: boot ok\nW: low vol",  # the first line arrives in two pieces
+            b"I: boot ok\nW: low vol",  # the second line arrives in two pieces
             b"tage 3.1\r\nE: sensor",
             b" timeout\nD: tick\n",
             b"I: temp 25 \xc2",  # a UTF-8 character split between reads

@@ -82,7 +82,7 @@ class SerialTransport:
             raise serial.SerialException(f"port lost: {exc}") from exc
         if not reply.endswith(b"\n"):
             raise TimeoutError(f"no reply to {command!r}")
-        return reply.decode("ascii").strip()
+        return reply.decode("ascii", errors="replace").strip()
 
 
 def main() -> None:
