@@ -24,7 +24,7 @@ uv pip install --quiet --python .venv-hashed --require-hashes -r hashed.txt
 echo "installed with --require-hashes"
 
 echo "== 3. a project: pyproject.toml and uv.lock replace both files"
-cd "$demo" && uv init --quiet --bare --name rig proj && cd proj
+cd "$demo" && uv init --quiet --bare --name rig --python 3.14 proj && cd proj
 uv add --quiet --python 3.14 "pyserial>=3.5,<4" "python-can>=4.6,<5"
 cat pyproject.toml
 ls -a
